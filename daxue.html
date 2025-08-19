@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>图片时间线</title>
+    <link rel="stylesheet" href="yamgshi.css" />
+    <style>
+        /* 目录容器，与现有 CSS 保持一致 */
+        #toc {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 100%;
+            background: #f9f9f9;
+            border-right: 1px solid #ddd;
+            overflow-y: auto;
+            padding: 20px 10px;
+        }
+
+        #toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        #toc li {
+            margin: 6px 0;
+        }
+
+        #toc a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+        }
+
+        #toc a:hover {
+            color: #007bff;
+        }
+
+        /* 搜索框容器，与现有 CSS 保持一致 */
+        #search-box {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 220px;
+            height: 34px;
+            display: flex;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        #search-box input {
+            flex: 1;
+            border: none;
+            padding: 0 8px;
+            outline: none;
+        }
+
+        #search-box button {
+            width: 60px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        #search-box button:hover {
+            background: #0056b3;
+        }
+
+        /* 让主内容区向右缩，避免被目录遮挡 */
+        body {
+            margin-left: 220px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 目录 -->
+    <nav id="toc">
+        <h3>目录</h3>
+        <ul></ul>
+    </nav>
+
+    <!-- 搜索框 -->
+    <form id="search-box" action="https://www.baidu.com/s" target="_blank">
+        <input type="text" name="wd" placeholder="搜索…" />
+        <button type="submit">搜</button>
+    </form>
+
+    <!-- 图片区（示例） -->
+    <h2 id="2017">2017 年</h2>
+    <img src="10.jpg" title="2017年1月11日" width="600" />
+    <hr />
+    <img src="11.jpg" title="2017年6月27日" width="600" />
+    <hr />
+
+    <h2 id="2018">2018 年</h2>
+    <img src="12.jpg" title="2018年1月16日" width="600" />
+    <hr />
+    <img src="13.jpg" title="2018年8月5日" width="600" />
+    <hr />
+
+    <h2 id="2019">2019 年</h2>
+    <img src="14.jpg" title="2019年4月29日" width="600" />
+    <hr />
+    <img src="15.jpg" title="2019年5月30日" width="600" />
+    <hr />
+
+    <h2 id="2020">2020 年</h2>
+    <img src="16.jpg" title="2020年1月28日" width="600" />
+    <hr />
+    <img src="17.jpg" title="2020年3月24日" width="600" />
+    <hr />
+
+    <!-- 自动生成目录脚本 -->
+    <script>
+        (function () {
+            const toc = document.querySelector('#toc ul');
+            const headings = document.querySelectorAll('h2,h3,h4');
+            headings.forEach(h => {
+                if (!h.id) h.id = encodeURIComponent(h.textContent.trim());
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = '#' + h.id;
+                a.textContent = h.textContent;
+                li.appendChild(a);
+                toc.appendChild(li);
+            });
+        })();
+    </script>
+</body>
+
+</html>
